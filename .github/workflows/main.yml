@@ -33,6 +33,7 @@ jobs:
         run: |
           sed -i 's/"\^/"/g' package.json
           npm install
+          CI=1 npx expo install expo-asset expo-font
           CI=1 npx expo install --fix
 
       - name: Generate native Android project
