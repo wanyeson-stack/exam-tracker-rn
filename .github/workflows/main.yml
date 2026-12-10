@@ -23,7 +23,7 @@ jobs:
 
       - name: Unzip & Prepare Android Project
         run: |
-          unzip -o exam-tracker-flutter.zip
+          for f in *.zip; do unzip -o "$f"; done
           flutter create --org com.examtracker --project-name exam_tracker_flutter --platforms android _tpl
           cp -r _tpl/android exam-tracker-flutter/android
           rm -rf _tpl
