@@ -28,13 +28,16 @@ jobs:
           ZIP_FILE=$(ls *.zip | head -n 1)
           unzip -o "$ZIP_FILE"
 
-      - name: Install dependencies
+      - name: Install and align Expo dependencies
         working-directory: exam-tracker-rn
-        run: npm install
+        run: |
+          sed -i 's/"\^/"/g' package.json
+          npm install
+          CI=1 npx expo install --fix
 
       - name: Generate native Android project
         working-directory: exam-tracker-rn
-        run: npx expo prebuild --platform android --non-interactive
+        run: npx expo prebuild --platform android --clean --non-interactive
 
       - name: Build Debug APK
         working-directory: exam-tracker-rn/android
