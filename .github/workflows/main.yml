@@ -1,13 +1,14 @@
-name: Build Flutter Android APK
+name: Build Flutter APK
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -24,8 +25,8 @@ jobs:
       - name: Unzip & Prepare Android Project
         run: |
           for f in *.zip; do unzip -o "$f"; done
-          flutter create --org com.examtracker --project-name exam_tracker_flutter --platforms android _tpl
-          cp -r _tpl/android exam-tracker-flutter/android
+          flutter create --org com.examtracker --project-name exam_tracker_flutter --platforms=android _tpl
+          cp -r _tpl/android exam-tracker-flutter/
           rm -rf _tpl
           sed -i 's/android:label="[^"]*"/android:label="Test"/' exam-tracker-flutter/android/app/src/main/AndroidManifest.xml
 
@@ -34,10 +35,11 @@ jobs:
         run: |
           flutter pub get
           dart run flutter_launcher_icons
+          python3 scripts/apply_android_widget.py
           flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: exam-tracker-apk
+          name: Test-APK
           path: exam-tracker-flutter/build/app/outputs/flutter-apk/app-release.apk
