@@ -28,6 +28,7 @@ jobs:
           flutter pub get
           dart run flutter_launcher_icons
           python3 scripts/apply_android_widget.py
+          sed -i 's/android:label="[^"]*"/android:label="Test"/' android/app/src/main/AndroidManifest.xml
 
       - name: Build Release APK
         run: |
